@@ -5,8 +5,6 @@ import time
 # ================= CONFIGURATION =================
 # 1. Go to: https://trello.com/power-ups/admin
 # 2. Create New -> Generate API Key -> Generate Token
-# API_KEY = "756958a8c4b0c0fd8e5b77c1866c6cef"
-# TOKEN = "ATTA33d283b2c5b77338d9b0a9c50cdfb55e7e00c09fb49ab2715ece43bbb7ef44af3147920E"
 
 BOARD_NAME = "Writer Assistant (Gemini 3 Hackathon - With Deadlines)"
 
