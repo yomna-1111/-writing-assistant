@@ -1,5 +1,7 @@
 // Context Providers
 export { CharacterProvider, CharacterContext } from "./CharacterContext";
+export { StoryProvider, StoryContext } from "./StoryContext";
+
 export type {
   Character,
   Skill,
@@ -7,10 +9,4 @@ export type {
   CharacterContextType,
 } from "./CharacterContext";
 
-// custom Hooks
-export { useCharacterContext } from "./useCharacterContext";
-
-// future contexts
-// export { StoryProvider, StoryContext } from './StoryContext';
-// export { ThemeProvider, ThemeContext } from './ThemeContext';
-// export { EditorProvider, EditorContext } from './EditorContext';
+export type { Story, Chapter, Scene, StoryContextType } from "./StoryContext";

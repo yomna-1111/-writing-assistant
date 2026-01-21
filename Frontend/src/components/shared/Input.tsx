@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import "./Input.css";
+import "../../styles/components/shared/Input.css";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

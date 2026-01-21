@@ -1,4 +1,5 @@
 import React, { createContext, useState, useCallback } from "react";
+import "../styles/context/CharacterContext.css";
 
 /**
  * character type definition

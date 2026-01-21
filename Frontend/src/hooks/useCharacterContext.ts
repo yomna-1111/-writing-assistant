@@ -1,5 +1,8 @@
 import { useContext } from "react";
-import { CharacterContext, type CharacterContextType } from "./CharacterContext";
+import {
+  CharacterContext,
+  type CharacterContextType,
+} from "../context/CharacterContext";
 
 /**
  * custom hook to use Character Context

@@ -1,0 +1,214 @@
+/* Input Component - Text inputs and textareas */
+
+/* Container */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+/* Label */
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.form-label--required::after {
+  content: "*";
+  color: var(--color-error);
+  margin-left: var(--space-2);
+}
+
+/* Input Base */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-10) var(--space-12);
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+
+  transition: all var(--duration-fast) var(--ease-standard);
+
+  /* Remove default appearance */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Hover State */
+.form-control:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-text-secondary);
+  background-color: rgba(var(--color-brown-600-rgb), 0.02);
+}
+
+/* Focus State */
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  background-color: var(--color-surface);
+}
+
+/* Disabled State */
+.form-control:disabled {
+  background-color: var(--color-secondary);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Error State */
+.form-control--error {
+  border-color: var(--color-error);
+}
+
+.form-control--error:focus {
+  box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), 0.2);
+}
+
+/* Success State */
+.form-control--success {
+  border-color: var(--color-success);
+}
+
+.form-control--success:focus {
+  box-shadow: 0 0 0 3px rgba(var(--color-success-rgb), 0.2);
+}
+
+/* Warning State */
+.form-control--warning {
+  border-color: var(--color-warning);
+}
+
+.form-control--warning:focus {
+  box-shadow: 0 0 0 3px rgba(var(--color-warning-rgb), 0.2);
+}
+
+/* Textarea */
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+  font-family: var(--font-family-base);
+}
+
+/* Select */
+select.form-control {
+  padding-right: var(--space-32);
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+select.form-control:disabled {
+  background-image: var(--select-caret-light);
+  opacity: 0.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+/* Input with Icon */
+.form-control--with-icon {
+  padding-left: var(--space-40);
+}
+
+.form-icon {
+  position: absolute;
+  left: var(--space-12);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input-wrapper .form-control {
+  width: 100%;
+}
+
+/* Helper & Error Text */
+.form-helper {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-4);
+}
+
+.form-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.form-error::before {
+  content: "⚠";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Sizes */
+.form-control--sm {
+  padding: var(--space-6) var(--space-10);
+  font-size: var(--font-size-sm);
+  height: 32px;
+}
+
+.form-control--lg {
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--font-size-lg);
+  height: 48px;
+}
+
+/* Full Width */
+.form-control--full-width {
+  width: 100%;
+}
+
+/* Placeholder styling */
+.form-control::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
+/* Clear Button for text inputs */
+.form-control::-webkit-clear-button,
+.form-control::-webkit-outer-spin-button,
+.form-control::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"].form-control {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

@@ -1,5 +1,5 @@
 import React from "react";
-import "./Button.css";
+import "../../styles/components/shared/Button.css";
 
 type ButtonVariant = "primary" | "secondary" | "danger" | "outline";
 type ButtonSize = "sm" | "md" | "lg";

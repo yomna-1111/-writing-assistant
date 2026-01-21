@@ -1,5 +1,5 @@
 import React from "react";
-import "./Badge.css";
+import "../../styles/components/shared/Badge.css";
 
 type BadgeVariant = "info" | "success" | "warning" | "error" | "default";
 type BadgeSize = "sm" | "md" | "lg";

@@ -1,0 +1,206 @@
+.character-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.character-details__header {
+  display: flex;
+  gap: var(--space-20);
+  align-items: flex-start;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: var(--space-20);
+}
+
+.character-details__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  border: 2px solid var(--color-primary);
+}
+
+.character-details__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  flex: 1;
+}
+
+.character-details__name {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  color: var(--color-text);
+}
+
+.character-details__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.character-details__section h2 {
+  margin: 0 0 var(--space-8) 0;
+  font-size: var(--font-size-xl);
+  color: var(--color-text);
+}
+
+.character-details__section h3 {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.character-details__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-16);
+}
+
+.character-details__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.character-details__field label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.character-details__field p {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+}
+
+.character-details__description {
+  margin: 0;
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+
+.character-details__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.character-details__skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.character-details__skill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.character-details__skill-name {
+  min-width: 120px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.character-details__skill-level {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex: 1;
+  min-width: 150px;
+}
+
+.skill-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--color-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.skill-bar__fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 200ms ease;
+}
+
+.character-details__skill-number {
+  min-width: 50px;
+  text-align: right;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.character-details__section--meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.character-details__section--meta h3 {
+  margin-bottom: var(--space-4);
+}
+
+.character-details__section--meta p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.character-details__actions {
+  display: flex;
+  gap: var(--space-12);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+.character-details__actions button {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .character-details {
+    padding: var(--space-16);
+  }
+
+  .character-details__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .character-details__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-details__skill {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .character-details__skill-level {
+    width: 100%;
+  }
+
+  .character-details__section--meta {
+    grid-template-columns: 1fr;
+  }
+
+  .character-details__actions {
+    flex-direction: column;
+  }
+}

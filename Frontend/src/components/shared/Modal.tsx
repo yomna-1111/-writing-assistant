@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import "./Model.css";
+import "../../styles/components/shared/Modal.css";
 
 interface ModalProps {
   isOpen: boolean;
