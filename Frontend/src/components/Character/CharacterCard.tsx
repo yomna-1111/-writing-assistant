@@ -1,43 +1,96 @@
-import React from "react";
+import React, { useState } from "react";
 import type { Character } from "../../context/CharacterContext";
-import { Badge } from "../../components/shared/Badge";
+import { VitalityStatusBadge } from "./VitalityStatusBadge";
+import { Badge } from "../shared/Badge";
 import "../../styles/components/Character/CharacterCard.css";
 
 interface CharacterCardProps {
   character: Character;
   onClick?: () => void;
+  onDelete?: () => Promise<void>;
   isSelected?: boolean;
+  isLoading?: boolean;
+  error?: string | null;
 }
 
 /**
  * character card component
- * reusable card for displaying character preview
+ * reusable card for displaying character preview with backend integration ready
+ *
+ * TODO: Backend Integration Points
+ * 1. onClick handler: Fetch full character details from GET /api/characters/{id}
+ * 2. onDelete handler: Send DELETE /api/characters/{id}
+ * 3. async operations: Add loading states during fetch/delete
+ *
+ * example:
+ * const handleDelete = async () => {
+ *   try {
+ *     await fetch(`/api/characters/${character.id}`, {
+ *       method: 'DELETE',
+ *     });
+ *     // Update context to remove character
+ *   } catch (err) {
+ *     // Handle error
+ *   }
+ * };
  */
+
 export const CharacterCard: React.FC<CharacterCardProps> = ({
   character,
   onClick,
+  onDelete,
   isSelected = false,
+  isLoading = false,
+  error = null,
 }) => {
-  const vitalityColorMap = {
-    Alive: "success" as const,
-    Dead: "error" as const,
-    Missing: "warning" as const,
-    Undead: "info" as const,
-    Unknown: "default" as const,
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if ((e.key === "Enter" || e.key === " ") && onClick) {
+      e.preventDefault();
+      onClick();
+    }
   };
+
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!onDelete) return;
+
+    try {
+      setDeleteLoading(true);
+      setDeleteError(null);
+      await onDelete();
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : "Failed to delete character",
+      );
+    } finally {
+      setDeleteLoading(false);
+    }
+  };
+
+  const displayError = error || deleteError;
 
   return (
     <div
-      className={`character-card ${isSelected ? "character-card--selected" : ""}`}
+      className={`character-card ${isSelected ? "character-card--selected" : ""} ${
+        isLoading || deleteLoading ? "character-card--loading" : ""
+      }`}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          onClick?.();
-        }
-      }}
+      aria-selected={isSelected}
+      aria-label={`Character: ${character.name}`}
     >
+      {/* Error Display */}
+      {displayError && (
+        <div className="character-card__error" role="alert">
+          ⚠️ {displayError}
+        </div>
+      )}
+
       {/* Avatar */}
       {character.avatar && (
         <div className="character-card__avatar">
@@ -56,11 +109,9 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
           <span className="character-card__age">Age: {character.age}</span>
         </div>
 
-        {/* Status Badge */}
+        {/* Vitality Status Badge */}
         <div className="character-card__status">
-          <Badge variant={vitalityColorMap[character.vitalityStatus]}>
-            {character.vitalityStatus}
-          </Badge>
+          <VitalityStatusBadge status={character.vitalityStatus} />
         </div>
 
         {/* Description Preview */}
@@ -86,10 +137,31 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
             )}
           </div>
         )}
+
+        {/* Delete Button */}
+        {onDelete && (
+          <button
+            className="character-card__delete-btn"
+            onClick={handleDelete}
+            disabled={isLoading || deleteLoading}
+            type="button"
+            title="Delete character"
+            aria-label="Delete character"
+          >
+            {deleteLoading ? "🗑..." : "🗑"}
+          </button>
+        )}
       </div>
 
       {/* Selection Indicator */}
       {isSelected && <div className="character-card__selected-indicator" />}
+
+      {/* Loading Overlay */}
+      {(isLoading || deleteLoading) && (
+        <div className="character-card__loading-overlay">
+          <div className="character-card__spinner" />
+        </div>
+      )}
     </div>
   );
 };
