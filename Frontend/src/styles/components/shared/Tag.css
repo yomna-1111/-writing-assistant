@@ -1,0 +1,142 @@
+/* Base Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  background-color: var(--color-bg-1);
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+/* Size variants */
+.tag--sm {
+  padding: var(--space-2) var(--space-8);
+  font-size: var(--font-size-xs);
+  gap: var(--space-4);
+}
+
+.tag--md {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  gap: var(--space-6);
+}
+
+.tag--lg {
+  padding: var(--space-6) var(--space-16);
+  font-size: var(--font-size-base);
+  gap: var(--space-8);
+}
+
+/* Color variants */
+.tag--default {
+  background-color: var(--color-bg-1);
+  color: var(--color-text);
+}
+
+.tag--primary {
+  background-color: var(--color-bg-5);
+  color: var(--color-primary);
+}
+
+.tag--success {
+  background-color: var(--color-bg-3);
+  color: var(--color-success);
+}
+
+.tag--warning {
+  background-color: var(--color-bg-6);
+  color: var(--color-warning);
+}
+
+.tag--error {
+  background-color: var(--color-bg-4);
+  color: var(--color-error);
+}
+
+.tag--info {
+  background-color: var(--color-bg-1);
+  color: var(--color-info);
+}
+
+/* Icon */
+.tag__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* Text */
+.tag__text {
+  flex: 1;
+  line-height: var(--line-height-normal);
+}
+
+/* Remove button */
+.tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+  flex-shrink: 0;
+  font-size: 0.9em;
+}
+
+.tag__remove:hover {
+  opacity: 1;
+}
+
+.tag__remove:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.tag--removable {
+  padding-right: var(--space-8);
+}
+
+/* Responsive styles for mobile portrait (480px) */
+@media (max-width: 480px) {
+  .tag {
+    padding: var(--space-4) var(--space-10);
+    font-size: var(--font-size-xs);
+    gap: var(--space-4);
+  }
+
+  .tag--sm {
+    padding: var(--space-2) var(--space-6);
+    font-size: calc(var(--font-size-xs) * 0.9);
+    gap: var(--space-2);
+  }
+
+  .tag--md {
+    padding: var(--space-4) var(--space-10);
+    font-size: var(--font-size-xs);
+    gap: var(--space-4);
+  }
+
+  .tag--lg {
+    padding: var(--space-4) var(--space-12);
+    font-size: var(--font-size-sm);
+    gap: var(--space-6);
+  }
+
+  .tag--removable {
+    padding-right: var(--space-6);
+  }
+}

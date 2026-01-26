@@ -1,0 +1,124 @@
+/* Container */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--space-16);
+}
+
+/* Tab List */
+.tabs__list {
+  display: flex;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.tabs__list::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tabs__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabs__list::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+/* Trigger (Tab Button) */
+.tabs__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-16);
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.tabs__trigger:hover:not([aria-disabled="true"]) {
+  color: var(--color-text);
+  background-color: var(--color-secondary);
+}
+
+.tabs__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  z-index: 1;
+}
+
+/* Active state */
+.tabs__trigger--active {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tabs__trigger--active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Disabled state */
+.tabs__trigger:disabled,
+.tabs__trigger[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  color: var(--color-text-secondary);
+}
+
+/* Content Panel */
+.tabs__content {
+  padding: var(--space-16);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-xs);
+  animation: fade-in var(--duration-fast) var(--ease-standard);
+}
+
+.tabs__content:empty {
+  display: none;
+}
+
+/* Responsive - Mobile Portrait (480px) */
+@media (max-width: 480px) {
+  .tabs {
+    gap: var(--space-12);
+  }
+
+  .tabs__list {
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
+  }
+
+  .tabs__trigger {
+    padding: var(--space-10) var(--space-12);
+    font-size: var(--font-size-sm);
+  }
+
+  .tabs__content {
+    padding: var(--space-12);
+    border-radius: var(--radius-sm);
+  }
+}

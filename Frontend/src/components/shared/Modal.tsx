@@ -6,15 +6,18 @@ interface ModalProps {
   onClose: () => void;
   title?: string;
   children: React.ReactNode;
+  footer?: React.ReactNode;
   size?: "sm" | "md" | "lg";
   closeOnOverlayClick?: boolean;
+  closeOnEscape?: boolean;
 }
 
 /**
- * model component
+ * modal component
  * accessible modal dialog with overlay and close functionality
+ * supports keyboard navigation (Escape to close)
+ * prevents body scroll when modal is open
  */
-
 export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
   (
     {
@@ -22,14 +25,16 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
       onClose,
       title,
       children,
+      footer,
       size = "md",
       closeOnOverlayClick = true,
+      closeOnEscape = true,
     },
     ref,
   ) => {
     useEffect(() => {
       const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
+        if (closeOnEscape && e.key === "Escape") {
           onClose();
         }
       };
@@ -42,7 +47,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           document.body.style.overflow = "unset";
         };
       }
-    }, [isOpen, onClose]);
+    }, [isOpen, onClose, closeOnEscape]);
 
     if (!isOpen) return null;
 
@@ -73,6 +78,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
             </div>
           )}
           <div className="modal__body">{children}</div>
+          {footer && <div className="modal__footer">{footer}</div>}
         </div>
       </div>
     );
@@ -80,3 +86,5 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 );
 
 Modal.displayName = "Modal";
+
+export default Modal;

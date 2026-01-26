@@ -1,41 +1,40 @@
 /* Badge Component - Status indicators */
 
+/* Base badge */
 .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-
   font-family: var(--font-family-base);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
-
   border-radius: var(--radius-full);
   white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-standard);
 }
 
-/* Sizes */
+/* Size variants */
 .badge--sm {
   padding: var(--space-2) var(--space-8);
   font-size: var(--font-size-xs);
-  height: 20px;
+  min-height: 20px;
 }
 
 .badge--md {
   padding: var(--space-4) var(--space-12);
   font-size: var(--font-size-sm);
-  height: 24px;
+  min-height: 24px;
 }
 
 .badge--lg {
   padding: var(--space-6) var(--space-16);
   font-size: var(--font-size-base);
-  height: 32px;
+  min-height: 32px;
 }
 
-/* Filled Variants */
-
-/* Success - Green */
+/* Filled variants */
+/* Success - Teal */
 .badge--success {
   background-color: rgba(var(--color-success-rgb), var(--status-bg-opacity));
   color: var(--color-success);
@@ -56,7 +55,7 @@
   border: 1px solid rgba(var(--color-warning-rgb), var(--status-border-opacity));
 }
 
-/* Info - Blue/Slate */
+/* Info - Slate */
 .badge--info {
   background-color: rgba(var(--color-info-rgb), var(--status-bg-opacity));
   color: var(--color-info);
@@ -70,7 +69,7 @@
   border: 1px solid var(--color-border);
 }
 
-/* Outline Variants */
+/* Outline variants */
 .badge--outline-success {
   background-color: transparent;
   color: var(--color-success);
@@ -101,42 +100,58 @@
   border: 1px solid var(--color-border);
 }
 
-/* Dot Indicator */
+/* Dot indicator */
 .badge__dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background-color: currentColor;
   flex-shrink: 0;
 }
 
-/* Icon Support */
+/* Scale dot with badge size */
+.badge--sm .badge__dot {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.badge--md .badge__dot {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.badge--lg .badge__dot {
+  width: var(--space-8);
+  height: var(--space-8);
+}
+
+/* Icon support */
 .badge__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1em;
-  height: 1em;
   flex-shrink: 0;
 }
 
+/* Size icon with badge size */
 .badge--sm .badge__icon {
   width: 14px;
   height: 14px;
+  font-size: var(--font-size-xs);
 }
 
 .badge--md .badge__icon {
   width: 16px;
   height: 16px;
+  font-size: var(--font-size-sm);
 }
 
 .badge--lg .badge__icon {
   width: 20px;
   height: 20px;
+  font-size: var(--font-size-base);
 }
 
-/* Dismissible Badge */
+/* Dismissible badge */
 .badge--dismissible {
   padding-right: var(--space-4);
 }
@@ -154,23 +169,90 @@
   height: 16px;
   opacity: 0.7;
   transition: opacity var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-sm);
+  margin-left: var(--space-2);
+  flex-shrink: 0;
 }
 
 .badge__close:hover {
   opacity: 1;
 }
 
-/* Animated pulse for active badges */
-.badge--pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Focus styles for keyboard navigation */
+.badge__close:focus {
+  outline: none;
+  opacity: 1;
+  box-shadow: var(--focus-ring);
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
+.badge__close:focus-visible {
+  outline: none;
+  opacity: 1;
+  box-shadow: var(--focus-ring);
+}
+
+/* Pulse animation */
+.badge--pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: opacity;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .badge__close:focus,
+  .badge__close:focus-visible {
+    box-shadow: var(--focus-ring);
   }
-  50% {
-    opacity: 0.5;
-  }
+}
+
+[data-color-scheme="dark"] .badge__close:focus,
+[data-color-scheme="dark"] .badge__close:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+[data-color-scheme="light"] .badge__close:focus,
+[data-color-scheme="light"] .badge__close:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* Accessibility */
+/* High contrast focus indicator for keyboard navigation */
+.badge__close:focus-visible {
+  outline: none;
+}
+
+/* Ensure button is clickable */
+.badge__close:active {
+  opacity: 0.8;
+}
+
+/* Disabled state (if parent badge becomes disabled) */
+.badge:disabled,
+.badge[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.badge:disabled .badge__close,
+.badge[aria-disabled="true"] .badge__close {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Utility states */
+/* Grouped badges (reduce gap) */
+.badge-group .badge {
+  margin-right: var(--space-4);
+}
+
+/* Inline badge within text */
+.badge--inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Full width badge (if needed) */
+.badge--full-width {
+  width: 100%;
+  justify-content: center;
 }
