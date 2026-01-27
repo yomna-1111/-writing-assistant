@@ -1,0 +1,341 @@
+/* VitalityStatusBadge Component Styles */
+
+.vitality-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-standard);
+  position: relative;
+  font-family: var(--font-family-base);
+}
+
+/* Size Variants */
+.vitality-status-badge--sm {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--font-size-sm);
+  gap: var(--space-4);
+}
+
+.vitality-status-badge--md {
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--font-size-base);
+  gap: var(--space-6);
+}
+
+.vitality-status-badge--lg {
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--font-size-lg);
+  gap: var(--space-8);
+}
+
+/* Status Indicator Dot */
+.vitality-status-badge__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.vitality-status-badge--sm .vitality-status-badge__dot {
+  width: 12px;
+  height: 12px;
+}
+
+.vitality-status-badge--lg .vitality-status-badge__dot {
+  width: 20px;
+  height: 20px;
+}
+
+/* Emoji Icon */
+.vitality-status-badge__emoji {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vitality-status-badge--sm .vitality-status-badge__emoji {
+  font-size: 9px;
+}
+
+.vitality-status-badge--lg .vitality-status-badge__emoji {
+  font-size: 13px;
+}
+
+/* Status Label */
+.vitality-status-badge__label {
+  display: inline-block;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Color Variants - Success (Alive) */
+.vitality-status-badge--success {
+  background-color: rgba(var(--color-success-rgb), var(--status-bg-opacity));
+  color: var(--color-success);
+  border: 1px solid rgba(var(--color-success-rgb), var(--status-border-opacity));
+}
+
+.vitality-status-badge--success .vitality-status-badge__dot {
+  background-color: var(--color-success);
+  color: var(--color-cream-50);
+}
+
+/* Color Variants - Error (Dead) */
+.vitality-status-badge--error {
+  background-color: rgba(var(--color-error-rgb), var(--status-bg-opacity));
+  color: var(--color-error);
+  border: 1px solid rgba(var(--color-error-rgb), var(--status-border-opacity));
+}
+
+.vitality-status-badge--error .vitality-status-badge__dot {
+  background-color: var(--color-error);
+  color: var(--color-cream-50);
+}
+
+/* Color Variants - Warning (Missing) */
+.vitality-status-badge--warning {
+  background-color: rgba(var(--color-warning-rgb), var(--status-bg-opacity));
+  color: var(--color-warning);
+  border: 1px solid rgba(var(--color-warning-rgb), var(--status-border-opacity));
+}
+
+.vitality-status-badge--warning .vitality-status-badge__dot {
+  background-color: var(--color-warning);
+  color: var(--color-cream-50);
+}
+
+/* Color Variants - Info (Undead) */
+.vitality-status-badge--info {
+  background-color: rgba(var(--color-info-rgb), var(--status-bg-opacity));
+  color: var(--color-info);
+  border: 1px solid rgba(var(--color-info-rgb), var(--status-border-opacity));
+}
+
+.vitality-status-badge--info .vitality-status-badge__dot {
+  background-color: var(--color-info);
+  color: var(--color-cream-50);
+}
+
+/* Color Variants - Default (Unknown) */
+.vitality-status-badge--default {
+  background-color: var(--color-secondary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.vitality-status-badge--default .vitality-status-badge__dot {
+  background-color: var(--color-text-secondary);
+  color: var(--color-surface);
+}
+
+/* Pulse Animation for Alive Status */
+.vitality-status-badge--animate .vitality-status-badge__dot {
+  animation: vitality-pulse 2s var(--ease-standard) infinite;
+}
+
+@keyframes vitality-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--color-success-rgb), 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 var(--space-6) rgba(var(--color-success-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--color-success-rgb), 0);
+  }
+}
+
+/* Pulse Ring Animation */
+.vitality-status-badge__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid currentColor;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: vitality-pulse-ring 1.5s var(--ease-standard) infinite;
+}
+
+.vitality-status-badge--sm .vitality-status-badge__pulse {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+
+.vitality-status-badge--lg .vitality-status-badge__pulse {
+  width: 20px;
+  height: 20px;
+  border-width: 2.5px;
+}
+
+@keyframes vitality-pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Hover State */
+.vitality-status-badge {
+  cursor: default;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .vitality-status-badge--success .vitality-status-badge__dot {
+    background-color: var(--color-success);
+    color: var(--color-slate-900);
+  }
+
+  .vitality-status-badge--error .vitality-status-badge__dot {
+    background-color: var(--color-error);
+    color: var(--color-charcoal-800);
+  }
+
+  .vitality-status-badge--warning .vitality-status-badge__dot {
+    background-color: var(--color-warning);
+    color: var(--color-charcoal-800);
+  }
+
+  .vitality-status-badge--info .vitality-status-badge__dot {
+    background-color: var(--color-info);
+    color: var(--color-charcoal-800);
+  }
+
+  .vitality-status-badge--default .vitality-status-badge__dot {
+    background-color: var(--color-text-secondary);
+    color: var(--color-charcoal-800);
+  }
+}
+
+/* Manual theme switching support */
+[data-color-scheme="dark"]
+  .vitality-status-badge--success
+  .vitality-status-badge__dot {
+  background-color: var(--color-success);
+  color: var(--color-slate-900);
+}
+
+[data-color-scheme="dark"]
+  .vitality-status-badge--error
+  .vitality-status-badge__dot {
+  background-color: var(--color-error);
+  color: var(--color-charcoal-800);
+}
+
+[data-color-scheme="dark"]
+  .vitality-status-badge--warning
+  .vitality-status-badge__dot {
+  background-color: var(--color-warning);
+  color: var(--color-charcoal-800);
+}
+
+[data-color-scheme="dark"]
+  .vitality-status-badge--info
+  .vitality-status-badge__dot {
+  background-color: var(--color-info);
+  color: var(--color-charcoal-800);
+}
+
+[data-color-scheme="dark"]
+  .vitality-status-badge--default
+  .vitality-status-badge__dot {
+  background-color: var(--color-text-secondary);
+  color: var(--color-charcoal-800);
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .vitality-status-badge--animate .vitality-status-badge__dot,
+  .vitality-status-badge__pulse {
+    animation: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .vitality-status-badge__pulse {
+    display: none;
+  }
+
+  .vitality-status-badge--animate .vitality-status-badge__dot {
+    animation: none;
+  }
+}
+
+/* Mobile Portrait Responsive Breakpoint */
+@media (max-width: 480px) {
+  .vitality-status-badge {
+    font-size: var(--font-size-sm);
+    padding: var(--space-4) var(--space-10);
+    gap: var(--space-4);
+  }
+
+  .vitality-status-badge--sm {
+    padding: var(--space-2) var(--space-6);
+    font-size: var(--font-size-xs);
+    gap: var(--space-2);
+  }
+
+  .vitality-status-badge--md {
+    padding: var(--space-4) var(--space-10);
+    font-size: var(--font-size-sm);
+    gap: var(--space-4);
+  }
+
+  .vitality-status-badge--lg {
+    padding: var(--space-6) var(--space-12);
+    font-size: var(--font-size-base);
+    gap: var(--space-6);
+  }
+
+  .vitality-status-badge__dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .vitality-status-badge--sm .vitality-status-badge__dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .vitality-status-badge--lg .vitality-status-badge__dot {
+    width: 16px;
+    height: 16px;
+  }
+
+  .vitality-status-badge__emoji {
+    font-size: 10px;
+  }
+
+  .vitality-status-badge--sm .vitality-status-badge__emoji {
+    font-size: 8px;
+  }
+
+  .vitality-status-badge--lg .vitality-status-badge__emoji {
+    font-size: 12px;
+  }
+
+  .vitality-status-badge__label {
+    font-size: inherit;
+  }
+}

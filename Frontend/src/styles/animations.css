@@ -1,1 +1,283 @@
 /* Animation Classes */
+/* ===== KEYFRAME ANIMATIONS ===== */
+/* Entry Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Loading/Status Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Attention Animations */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* ===== ANIMATION UTILITY CLASSES ===== */
+/* Entry Animation Utilities */
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) var(--ease-standard);
+}
+
+.animate-slide-up {
+  animation: slide-up var(--duration-normal) var(--ease-standard);
+}
+
+.animate-slide-down {
+  animation: slide-down var(--duration-normal) var(--ease-standard);
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left var(--duration-normal) var(--ease-standard);
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right var(--duration-normal) var(--ease-standard);
+}
+
+/* Fast variants */
+.animate-fade-in-fast {
+  animation: fade-in var(--duration-fast) var(--ease-standard);
+}
+
+.animate-slide-up-fast {
+  animation: slide-up var(--duration-fast) var(--ease-standard);
+}
+
+.animate-slide-down-fast {
+  animation: slide-down var(--duration-fast) var(--ease-standard);
+}
+
+/* Loading/Status Animation Utilities */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary) 0%,
+    var(--color-secondary-hover) 50%,
+    var(--color-secondary) 100%
+  );
+  background-size: 2000px 100%;
+}
+
+/* Attention Animation Utilities */
+.animate-bounce {
+  animation: bounce 1s var(--ease-standard) infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s var(--ease-standard);
+}
+
+/* ===== MODAL ANIMATION VARIANTS ===== */
+.modal.modal--no-animate .modal__overlay {
+  animation: none;
+}
+
+.modal.modal--no-animate .modal__content {
+  animation: none;
+}
+
+.modal.modal--fade-only .modal__content {
+  animation: fade-in var(--duration-normal) var(--ease-standard);
+}
+
+.modal.modal--fast .modal__overlay {
+  animation: fade-in var(--duration-fast) var(--ease-standard);
+}
+
+.modal.modal--fast .modal__content {
+  animation: slide-up var(--duration-fast) var(--ease-standard);
+}
+
+/* ===== ANIMATION CONTROL UTILITIES ===== */
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animation-fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.animation-fill-backwards {
+  animation-fill-mode: backwards;
+}
+
+.animation-fill-both {
+  animation-fill-mode: both;
+}
+
+/* ===== RESPONSIVE ANIMATION ADJUSTMENTS ===== */
+@media (max-width: 480px) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-down,
+  .animate-slide-in-left,
+  .animate-slide-in-right,
+  .animate-fade-in-fast,
+  .animate-slide-up-fast,
+  .animate-slide-down-fast {
+    animation-duration: var(--duration-fast);
+  }
+
+  .animate-bounce {
+    animation: none;
+  }
+
+  .animate-shimmer {
+    animation-duration: 1.5s;
+  }
+}
+
+/* ===== ACCESSIBILITY: RESPECT USER PREFERENCES FOR REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-spin,
+  .animate-pulse,
+  .animate-shimmer,
+  .animate-bounce,
+  .animate-shake {
+    animation: none;
+  }
+
+  .animate-fade-in,
+  .animate-fade-in-fast {
+    animation: fade-in 0.01ms;
+    opacity: 1;
+  }
+
+  /* Modal animations disabled for accessibility */
+  .modal__overlay,
+  .modal__content {
+    animation: none;
+  }
+
+  .confirm-delete-modal__btn-loading::after {
+    animation: none;
+  }
+
+  .modal__close,
+  .btn,
+  .form-control,
+  .form-checkbox input[type="checkbox"] {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react";
-import type { Character } from "../../context/CharacterContext";
+import type { Character } from "../../types/character";
 import "../../styles/components/Character/CharacterAvatar.css";
 
 export interface CharacterAvatarProps {

@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo } from "react";
-import type { Character, Relationship } from "../../context/CharacterContext";
+import type { Character, Relationship } from "../../types/character";
 import { CharacterRelationships } from "./CharacterRelationships";
 import { Button } from "../shared/Button";
 import "../../styles/components/Character/CharacterEdit.css";

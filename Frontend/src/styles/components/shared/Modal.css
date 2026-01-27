@@ -1,7 +1,5 @@
 /* Modal Component - Accessible dialog */
-
-/* Base modal wrapper */
-.modal {
+* Base modal wrapper */ .modal {
   position: fixed;
   top: 0;
   left: 0;
@@ -98,10 +96,6 @@
   color: var(--color-text);
 }
 
-.modal__close:focus {
-  outline: none;
-}
-
 .modal__close:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
@@ -111,12 +105,18 @@
   background-color: var(--color-secondary-active);
 }
 
+.modal__close::-moz-focus-inner {
+  border: 0;
+}
+
 /* Body (scrollable content) */
 .modal__body {
   padding: var(--space-24);
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
 }
 
 /* Custom scrollbar for webkit browsers */
@@ -137,10 +137,20 @@
   background: var(--color-text-secondary);
 }
 
-/* Firefox scrollbar */
-.modal__body {
-  scrollbar-color: var(--color-border) transparent;
-  scrollbar-width: thin;
+/* Utility states */
+.modal__body--no-scroll {
+  overflow: hidden;
+}
+
+.modal__body--full-height {
+  height: 100%;
+  overflow: visible;
+}
+
+.modal__body--centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Footer (action buttons) */
@@ -162,99 +172,15 @@
 }
 
 /* Scroll prevention */
-/* When using JS to manage overflow (recommended approach) */
 body[style*="overflow: hidden"] {
   overflow: hidden;
 }
 
-/* Fallback for CSS-only approach */
 body.modal-open {
   overflow: hidden;
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  .modal__overlay {
-    background-color: rgba(0, 0, 0, 0.7);
-  }
-
-  .modal__close:focus-visible {
-    box-shadow: var(--focus-ring);
-  }
-}
-
-[data-color-scheme="dark"] .modal__overlay {
-  background-color: rgba(0, 0, 0, 0.7);
-}
-
-[data-color-scheme="light"] .modal__overlay {
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-[data-color-scheme="dark"] .modal__close:focus-visible {
-  box-shadow: var(--focus-ring);
-}
-
-[data-color-scheme="light"] .modal__close:focus-visible {
-  box-shadow: var(--focus-ring);
-}
-
-/* Accessibility */
-/* Focus visible handling */
-.modal__content:focus-visible {
-  outline: none;
-}
-
-/* Ensure buttons are properly clickable */
-.modal__close::-moz-focus-inner {
-  border: 0;
-}
-
-/* Utility states */
-/* Prevent scroll inside modal body when using nested scrollables */
-.modal__body--no-scroll {
-  overflow: hidden;
-}
-
-/* Full height body (no scrolling) */
-.modal__body--full-height {
-  height: 100%;
-  overflow: visible;
-}
-
-/* Center content in body */
-.modal__body--centered {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Animation variants */
-/* No animation variant */
-.modal.modal--no-animate .modal__overlay {
-  animation: none;
-}
-
-.modal.modal--no-animate .modal__content {
-  animation: none;
-}
-
-/* Fade only (no slide) */
-.modal.modal--fade-only .modal__content {
-  animation: fade-in var(--duration-normal) var(--ease-standard);
-}
-
-/* Faster animation */
-.modal.modal--fast .modal__overlay {
-  animation: fade-in var(--duration-fast) var(--ease-standard);
-}
-
-.modal.modal--fast .modal__content {
-  animation: slide-up var(--duration-fast) var(--ease-standard);
-}
-
 /* Form support */
-/* Proper spacing for forms inside modal */
 .modal__body form {
   display: flex;
   flex-direction: column;
@@ -270,18 +196,120 @@ body.modal-open {
   gap: var(--space-12);
 }
 
-/* Confirmation dialogs */
-/* Destructive action (danger state) */
+/* State variants */
 .modal--danger .modal__title {
   color: var(--color-error);
 }
 
-/* Success state */
 .modal--success .modal__title {
   color: var(--color-success);
 }
 
-/* Warning state */
 .modal--warning .modal__title {
   color: var(--color-warning);
+}
+
+/* Animation keyframes */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .modal__overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+[data-color-scheme="dark"] .modal__overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+[data-color-scheme="light"] .modal__overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive breakpoint for mobile portrait (480px) */
+@media (max-width: 480px) {
+  .modal {
+    padding: var(--space-8);
+    align-items: flex-end;
+  }
+
+  .modal__content {
+    max-height: 95vh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .modal__content--sm,
+  .modal__content--md,
+  .modal__content--lg {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .modal__header {
+    padding: var(--space-16);
+    gap: var(--space-12);
+  }
+
+  .modal__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .modal__close {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .modal__body {
+    padding: var(--space-16);
+  }
+
+  .modal__footer {
+    padding: var(--space-16);
+    flex-direction: column-reverse;
+    gap: var(--space-8);
+  }
+
+  .modal__footer .btn {
+    width: 100%;
+  }
+
+  .modal__divider {
+    margin: var(--space-12) 0;
+  }
+
+  .modal__body form {
+    gap: var(--space-12);
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }

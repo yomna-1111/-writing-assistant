@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { Character } from "../../context/CharacterContext";
+import type { Character } from "../../types/character";
 import { VitalityStatusBadge } from "./VitalityStatusBadge";
 import { Badge } from "../shared/Badge";
 import "../../styles/components/Character/CharacterDetails.css";

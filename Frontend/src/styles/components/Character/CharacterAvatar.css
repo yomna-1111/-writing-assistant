@@ -1,0 +1,206 @@
+.character-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-secondary);
+  border: 2px solid var(--color-card-border);
+  font-weight: var(--font-weight-bold);
+  user-select: none;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Sizes */
+.character-avatar--xs {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.character-avatar--sm {
+  width: 48px;
+  height: 48px;
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-base);
+}
+
+.character-avatar--md {
+  width: 64px;
+  height: 64px;
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.character-avatar--lg {
+  width: 96px;
+  height: 96px;
+  font-size: var(--font-size-2xl);
+  border-radius: var(--radius-lg);
+}
+
+.character-avatar--xl {
+  width: 128px;
+  height: 128px;
+  font-size: var(--font-size-3xl);
+  border-radius: var(--radius-lg);
+}
+
+/* Shapes */
+.character-avatar--circle {
+  border-radius: var(--radius-full);
+}
+
+.character-avatar--square {
+  border-radius: var(--radius-base);
+}
+
+/* Image */
+.character-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fallback with initials */
+.character-avatar__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.character-avatar__initials {
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Upload interaction */
+.character-avatar--editable {
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.character-avatar--editable:hover {
+  transform: scale(1.05);
+  border-color: var(--color-primary);
+}
+
+.character-avatar--editable:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.character-avatar__upload {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+  background: rgba(var(--color-slate-900-rgb), 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.character-avatar--editable:hover .character-avatar__upload {
+  opacity: 1;
+}
+
+.character-avatar__upload-input {
+  display: none;
+}
+
+.character-avatar__upload-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-cream-100);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Loading state */
+.character-avatar--loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.character-avatar__upload-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--color-slate-900-rgb), 0.6);
+  opacity: 1;
+  backdrop-filter: blur(4px);
+}
+
+.character-avatar__upload-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(var(--color-gray-200-rgb), 0.3);
+  border-top-color: var(--color-cream-100);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.character-avatar__status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--color-success);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.character-avatar__status-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(var(--color-gray-200-rgb), 0.3);
+  border-top-color: var(--color-cream-100);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 480px) {
+  .character-avatar--lg {
+    width: 80px;
+    height: 80px;
+    font-size: var(--font-size-xl);
+  }
+
+  .character-avatar--xl {
+    width: 96px;
+    height: 96px;
+    font-size: var(--font-size-2xl);
+  }
+
+  .character-avatar__upload-hint {
+    font-size: var(--font-size-lg);
+  }
+}

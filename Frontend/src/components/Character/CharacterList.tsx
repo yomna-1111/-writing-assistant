@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import type { Character } from "../../context/CharacterContext";
+import type { Character } from "../../types/character";
 import { CharacterCard } from "./CharacterCard";
 import { Button } from "../shared/Button";
 import "../../styles/components/Character/CharacterList.css";
